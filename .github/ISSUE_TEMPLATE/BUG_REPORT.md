@@ -16,6 +16,10 @@ A brief description of the issue.
 Your code here to reproduce the issue
 ```
 
+### Tests
+
+If possible, include a minimal failing `cucumber` or `rspec` example that reproduces the bug. For bug fixes, please add a test that fails before your fix and passes after the change. If you cannot provide a test, include a small, self-contained snippet that reproduces the issue when run.
+
 ### Actual behaviour
 
 What happened? This could be a description, log output, error raised etc.
@@ -28,4 +32,4 @@ What did you expect to happen?
 
 * OS version:
 * Ruby version:
-* Lex version:
+* WLex version:

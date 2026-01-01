@@ -1,19 +1,23 @@
-# Lex
+# WLex
 
-[![Gem Version](https://badge.fury.io/rb/lex.svg)][gem]
-[![Actions CI](https://github.com/piotrmurach/lex/actions/workflows/ci.yaml/badge.svg)][gh_actions_ci]
+[![Gem Version](https://badge.fury.io/rb/wlex.svg)][gem]
+[![Actions CI](https://github.com/wstein/wlex/actions/workflows/ci.yaml/badge.svg)][gh_actions_ci]
 [![Build status](https://ci.appveyor.com/api/projects/status/h1bkt03qngsq851l?svg=true)][appveyor]
-[![Code Climate](https://codeclimate.com/github/piotrmurach/lex/badges/gpa.svg)][codeclimate]
-[![Coverage Status](https://coveralls.io/repos/piotrmurach/lex/badge.svg)][coveralls]
+[![Code Climate](https://codeclimate.com/github/wstein/wlex/badges/gpa.svg)][codeclimate]
+[![Coverage Status](https://coveralls.io/repos/wstein/wlex/badge.svg)][coveralls]
 
-[gem]: http://badge.fury.io/rb/lex
-[gh_actions_ci]: https://github.com/piotrmurach/lex/actions/workflows/ci.yaml
-[appveyor]: https://ci.appveyor.com/project/piotrmurach/lex
-[codeclimate]: https://codeclimate.com/github/piotrmurach/lex
-[gemnasium]: https://gemnasium.com/piotrmurach/lex
-[coveralls]: https://coveralls.io/r/piotrmurach/lex
+[gem]: http://badge.fury.io/rb/wlex
+[gh_actions_ci]: https://github.com/wstein/wlex/actions/workflows/ci.yaml
+[appveyor]: https://ci.appveyor.com/project/wstein/wlex
+[codeclimate]: https://codeclimate.com/github/wstein/wlex
+[gemnasium]: https://gemnasium.com/wstein/wlex
+[coveralls]: https://coveralls.io/r/wstein/wlex
 
 > Lex is an implementation of complier construction tool lex in Ruby. The goal is to stay close to the way the original tool works and combine it with the expressiveness of Ruby.
+>
+> Originally implemented by Piotr Murach (piotrmurach.com) in 2015; see https://github.com/piotrmurach/lex for the original project.
+
+**Contributing:** Please add tests for all code changes; for bug fixes include a failing test that reproduces the issue before submitting a PR — see `CONTRIBUTING.md` for details.
 
 ## Features
 * Very focused tool that mimics the basic lex functionality.
@@ -25,7 +29,7 @@
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'lex'
+gem 'wlex'
 ```
 
 And then execute:
@@ -56,13 +60,13 @@ Or install it yourself as:
 
 ## 1. Overview
 
-**Lex** is a library that processes character input streams. For example, suppose you have the following input string:
+**WLex** is a library that processes character input streams. For example, suppose you have the following input string:
 
 ```ruby
 x = 5 + 44 * (s - t)
 ```
 
-**Lex** then partitions the input string into tokens that match a series of regular expression rules. In this instance given the tokens definitions:
+**WLex** then partitions the input string into tokens that match a series of regular expression rules. In this instance given the tokens definitions:
 
 ```ruby
 :ID, :EQUALS, :NUMBER, :PLUS, :TIMES, :LPAREN, :RPAREN, :MINUS
@@ -90,7 +94,7 @@ input = "x = 5 + 44 * (s - t)"
 and a simple tokenizer:
 
 ```ruby
-class MyLexer < Lex::Lexer
+class MyLexer < WLex::Lexer
   tokens(
     :NUMBER,
     :PLUS,
@@ -139,13 +143,13 @@ To use the lexer you need to provide it some input using the `lex` method. After
 
 ```ruby
 output = my_lexer.lex(input)
-output.next  # =>  Lex::Token(ID,x,1,1)
-output.next  # =>  Lex::Token(EQUALS,=,1,3)
-output.next  # =>  Lex::Token(NUMBER,5,1,5)
+output.next  # =>  WLex::Token(ID,x,1,1)
+output.next  # =>  WLex::Token(EQUALS,=,1,3)
+output.next  # =>  WLex::Token(NUMBER,5,1,5)
 ...
 ```
 
-The tokens returned by the lexer are instances of `Lex::Token`. This object has attributes such as `name`, `value`, `line` and `column`.
+The tokens returned by the lexer are instances of `WLex::Token`. This object has attributes such as `name`, `value`, `line` and `column.
 
 ### 1.2 Tokens list
 
@@ -187,7 +191,7 @@ token(:NUMBER, /\d+/) do |lexer, token|
 end
 ```
 
-The action block always takes two arguments, the first being the lexer itself and the second the token which is an instance of `Lex::Token`. This object has attributes of `name` which is the token name as string, `value` which is the actual text matched, `line` which is the current line indexed from `1`, `column` which is the position of the token in relation to the current line. By default the `name` is set to the rule name. Inside the block you can modify the token object properties. However, when you change token properties, the token itself needs to be returned. If no value is returned by the action block, the token is simply discarded and lexer moves to another token.
+The action block always takes two arguments, the first being the lexer itself and the second the token which is an instance of `WLex::Token`. This object has attributes of `name` which is the token name as string, `value` which is the actual text matched, `line` which is the current line indexed from `1`, `column` which is the position of the token in relation to the current line. By default the `name` is set to the rule name. Inside the block you can modify the token object properties. However, when you change token properties, the token itself needs to be returned. If no value is returned by the action block, the token is simply discarded and lexer moves to another token.
 
 The rules are processed in the same order as they appear in the lexer definition. Therefore, if you wanted to have a separate tokens for "=" and "==", you need to ensure that rule for matching "==" is checked first.
 
@@ -237,7 +241,7 @@ end
 
 ### 1.7 Line numbers
 
-By default **Lex** knows nothing about line numbers since it doesn't understand what a "line" is. To provide this information you need to add a special rule called `:newline`:
+By default **WLex** knows nothing about line numbers since it doesn't understand what a "line" is. To provide this information you need to add a special rule called `:newline`:
 
 ```ruby
 rule(:newline, /\n+/) do |lexer, token|
@@ -247,7 +251,7 @@ end
 
 Calling the `advance_line` method the `current_line` is updated for the underlying lexer. Only the line is updated and since no token is returned the value is discarded.
 
-**Lex** performs automatic column tracking for each token. This information is available by calling `column` on a `Lex::Token` instance.
+**WLex** performs automatic column tracking for each token. This information is available by calling `column` on a `WLex::Token` instance.
 
 ### 1.8 Ignored characters
 
@@ -286,9 +290,9 @@ end
 ### 1.11 Building the lexer
 
 ```ruby
-require 'lex'
+require 'wlex'
 
-class MyLexer < Lex::Lexer
+class MyLexer < WLex::Lexer
   # required list of tokens
   tokens(
     :NUMBER,
@@ -301,7 +305,7 @@ end
 You can also provide lexer definition by using block:
 
 ```ruby
-my_lexer = Lex::Lexer.new do
+my_lexer = WLex::Lexer.new do
   # required list of tokens
   tokens(
     :NUMBER,
@@ -381,7 +385,7 @@ end
 Assume you are parsing HTML and you want to ignore anything inside comment. Here is how you may use lexer states to do this:
 
 ```ruby
-class MyLexer < Lex::Lexer
+class MyLexer < WLex::Lexer
   tokens(
     :TAG,
     :ATTRIBUTE
@@ -420,7 +424,7 @@ MyLexer.new(debug: true)
 
 ## Contributing
 
-1. Fork it ( https://github.com/piotrmurach/lex/fork )
+1. Fork it ( https://github.com/wstein/wlex/fork )
 2. Create your feature branch (`git checkout -b my-new-feature`)
 3. Commit your changes (`git commit -am 'Add some feature'`)
 4. Push to the branch (`git push origin my-new-feature`)
@@ -428,8 +432,8 @@ MyLexer.new(debug: true)
 
 ## Code of Conduct
 
-Everyone interacting in the Lex project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/piotrmurach/lex/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in the Lex project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/wstein/wlex/blob/master/CODE_OF_CONDUCT.md).
 
 ## Copyright
 
-Copyright (c) 2015 Piotr Murach. See LICENSE for further details.
+Copyright (c) 2026 Werner Stein. See LICENSE for further details.

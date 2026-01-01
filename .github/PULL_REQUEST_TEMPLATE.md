@@ -16,7 +16,7 @@ Possible drawbacks applying this change.
 
 ### Requirements
 <!--- Put an X between brackets on each line if you have done the item: -->
-- [ ] Tests written & passing locally?
+- [ ] Tests written & passing locally? (For bug fixes: include a failing test that reproduces the issue before your fix)
 - [ ] Code style checked?
 - [ ] Rebased with `master` branch?
 - [ ] Documentation updated?
