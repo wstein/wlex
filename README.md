@@ -6,6 +6,19 @@
 [![Code Climate](https://codeclimate.com/github/wstein/wlex/badges/gpa.svg)][codeclimate]
 [![Coverage Status](https://coveralls.io/repos/wstein/wlex/badge.svg)][coveralls]
 
+## Coverage (local and CI)
+
+- Run the combined coverage report locally with `bundle exec rake coverage`.
+  - RSpec coverage is written to `coverage/spec`.
+  - Cucumber coverage (if you have features) is written to `coverage/cucumber`.
+  - The collated report is generated in `coverage/` and includes both line and branch coverage metrics.
+- On CI, enable coverage by setting `COVERAGE=true` in the environment (the GitHub Actions matrix already does this for coverage jobs).
+
+- Serve the generated HTML report locally with `rake coverage:serve` (defaults to `coverage/` on port `4000`).
+  - To change port: `PORT=8080 rake coverage:serve`.
+  - To serve a different directory: `COVERAGE_DIR=coverage/spec rake coverage:serve`.
+  - To automatically open your browser: `OPEN=true rake coverage:serve`.
+
 [gem]: http://badge.fury.io/rb/wlex
 [gh_actions_ci]: https://github.com/wstein/wlex/actions/workflows/ci.yaml
 [appveyor]: https://ci.appveyor.com/project/wstein/wlex

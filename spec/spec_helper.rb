@@ -9,8 +9,13 @@ if ENV['COVERAGE'] == 'true'
                                                                    Coveralls::SimpleCov::Formatter
                                                                  ])
 
+  # Use a dedicated coverage directory for the spec run so we can collate
+  SimpleCov.coverage_dir 'coverage/spec'
+
   SimpleCov.start do
     command_name 'spec'
+    # Enable branch coverage reporting in addition to line coverage
+    enable_coverage :branch
     add_filter 'spec'
   end
 end
