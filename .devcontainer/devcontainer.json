@@ -11,7 +11,8 @@
 				"luniclynx.lex",
 				"redhat.vscode-yaml",
 				"rubocop.rubocop",
-				"shopify.ruby-lsp"
+				"shopify.ruby-lsp",
+				"mhutchie.git-graph"
 			]
 		}
 	}

@@ -2,8 +2,24 @@ source 'https://rubygems.org'
 
 gemspec
 
-gem "json", "2.4.1" if RUBY_VERSION == "2.0.0"
-if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("2.5.0")
+ruby '>= 2.5.0'
+
+
+group :development, :test do
+  gem 'rspec', '>= 3.0'
+  gem 'cucumber'
+
+  # Linting / style
+  gem 'rubocop', '>= 1.0', '< 2.0', require: false
+  gem 'rubocop-performance', '>= 1.0', '< 2.0', require: false
+  gem 'rubocop-rspec', '>= 2.0', '< 3.0', require: false
+
+  # Language Server (editor integrations)
+  gem 'ruby-lsp', '>= 0.0.1', '< 1.0', require: false
+
+  gem 'bundler-audit', '>= 0.8', '< 1.0', require: false
+  gem 'overcommit', '>= 0.60', '< 1.0', require: false
+  gem 'reek', '>= 6.0', '< 7.0', require: false
   gem "coveralls_reborn", "~> 0.24.0"
   gem "simplecov", "~> 0.21.0"
 end
