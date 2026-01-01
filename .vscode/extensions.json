@@ -5,5 +5,6 @@
         "redhat.vscode-yaml",
         "rubocop.rubocop",
         "shopify.ruby-lsp",
+        "mhutchie.git-graph",
     ]
 }
