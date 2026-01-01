@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "token"
+require_relative 'token'
 
 module WLex
   # Represents token definition
@@ -15,9 +15,8 @@ module WLex
 
     def match(scanner)
       match = scanner.check(pattern)
-      if match
-        return Token.new(name, match.to_s, &action)
-      end
+      return Token.new(name, match.to_s, &action) if match
+
       match
     end
 
@@ -25,5 +24,5 @@ module WLex
     def ==(other)
       @name == other.name
     end
-  end # Lexeme
-end # WLex
+  end
+end

@@ -4,5 +4,5 @@ module WLex
   module Lexers
     class HTML < Lexer
     end
-  end # Lexers
-end # WLex
+  end
+end

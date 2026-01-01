@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require_relative "wlex/lexer"
-require_relative "wlex/version"
+require_relative 'wlex/lexer'
+require_relative 'wlex/version'
 
 module WLex
   # A base class for all Lexer errors
@@ -9,4 +9,4 @@ module WLex
 
   # Raised when lexing fails
   class LexerError < Error; end
-end # WLex
+end

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "rule_dsl"
+require_relative 'rule_dsl'
 
 module WLex
   class Lexer
@@ -43,7 +43,7 @@ module WLex
             super
           end
         end
-      end # ClassMethods
-    end # DSL
-  end # Lexer
-end # WLex
+      end
+    end
+  end
+end

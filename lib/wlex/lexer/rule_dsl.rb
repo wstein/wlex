@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require_relative "../lexeme"
-require_relative "../logger"
-require_relative "../state"
+require_relative '../lexeme'
+require_relative '../logger'
+require_relative '../state'
 
 module WLex
   class Lexer
@@ -22,12 +22,12 @@ module WLex
       # @api private
       def initialize
         @state_info    = { initial: :inclusive }
-        @state_ignore  = { initial: '' }  # Ignored characters for each state
+        @state_ignore  = { initial: '' } # Ignored characters for each state
         @state_error   = {} # Error conditions for each state
-        @state_re      = Hash.new { |hash, name| hash[name] = {}} # Regexes for each state
+        @state_re      = Hash.new { |hash, name| hash[name] = {} } # Regexes for each state
         @state_names   = {} # Symbol names for each state
         @state_lexemes = Hash.new { |hash, name| hash[name] = State.new(name) }
-        @lex_tokens    = []  # List of valid tokens
+        @lex_tokens    = [] # List of valid tokens
         @logger        = WLex::Logger.new
       end
 
@@ -66,9 +66,7 @@ module WLex
         end
         update_inclusive_states
         state_names.each do |state_name|
-          if @state_re[state_name].key?(token_name)
-            complain("Rule '#{name}' redefined.")
-          end
+          complain("Rule '#{name}' redefined.") if @state_re[state_name].key?(token_name)
           @state_re[state_name][token_name] = pattern
         end
       end
@@ -89,18 +87,14 @@ module WLex
         else
           state_names = states.to_s.split('_').map(&:to_sym)
         end
-        if !value.is_a?(String)
-          logger.error("Ignore rule '#{value}' has to be defined with a string")
-        end
+        logger.error("Ignore rule '#{value}' has to be defined with a string") unless value.is_a?(String)
         state_names.each do |state_name|
           @state_ignore[state_name] = value
         end
         @state_info.each do |state_name, state_type|
-          if state_name != :initial && state_type == :inclusive
-            if !@state_ignore.key?(state_name)
-              @state_ignore[state_name] = @state_ignore[:initial]
-            end
-          end
+          next unless state_name != :initial && state_type == :inclusive
+
+          @state_ignore[state_name] = @state_ignore[:initial] unless @state_ignore.key?(state_name)
         end
       end
 
@@ -113,11 +107,9 @@ module WLex
           @state_error[state_name] = action
         end
         @state_info.each do |state_name, state_type|
-          if state_name != :initial && state_type == :inclusive
-            if !@state_error.key?(state_name)
-              @state_error[state_name] = @state_error[:initial]
-            end
-          end
+          next unless state_name != :initial && state_type == :inclusive
+
+          @state_error[state_name] = @state_error[:initial] unless @state_error.key?(state_name)
         end
       end
 
@@ -148,17 +140,17 @@ module WLex
         parts = name.to_s.split('_')
         state_i = 0
         parts.each_with_index do |part, i|
-          if !@state_info.keys.include?(part.to_sym)
+          unless @state_info.keys.include?(part.to_sym)
             state_i = i
             break
           end
         end
-        states = if state_i > 0
+        states = if state_i.positive?
                    parts[0...state_i].map(&:to_sym)
                  else
                    [:initial]
                  end
-        token_name = parts[state_i..-1].join('_').to_sym
+        token_name = parts[state_i..].join('_').to_sym
         [states, token_name]
       end
 
@@ -166,6 +158,6 @@ module WLex
       def complain(*args)
         raise LexerError, *args
       end
-    end # RuleDSL
-  end # Lexer
-end # WLex
+    end
+  end
+end

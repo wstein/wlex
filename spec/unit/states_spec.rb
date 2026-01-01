@@ -1,20 +1,20 @@
 # frozen_string_literal: true
 
-RSpec.describe WLex::Lexer, "#states" do
-  it "checks states" do
-    expect {
-      stub_const("MyLexer", Class.new(described_class) do
+RSpec.describe WLex::Lexer, '#states' do
+  it 'checks states' do
+    expect do
+      stub_const('MyLexer', Class.new(described_class) do
         tokens(:IDENTIFIER)
 
         states(foo: :unknown)
       end)
       MyLexer.new
-    }.to raise_error(WLex::Linter::Failure,
-                     /State type for state foo must be/)
+    end.to raise_error(WLex::Linter::Failure,
+                       /State type for state foo must be/)
   end
 
-  it "lexes ignoring :exclusive state tokens" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'lexes ignoring :exclusive state tokens' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(
         :IDENTIFIER,
         :LBRACE,
@@ -40,27 +40,27 @@ RSpec.describe WLex::Lexer, "#states" do
       ignore(:brace, " \t")
     end)
     my_lexer = MyLexer.new
-    expect(my_lexer.lex("a{bb}a").map(&:to_ary)).to eq([
-      [:IDENTIFIER, "a", 1, 1],
-      [:LBRACE, "{", 1, 2],
-      [:RBRACE, "}", 1, 5],
-      [:IDENTIFIER, "a", 1, 6]
-    ])
+    expect(my_lexer.lex('a{bb}a').map(&:to_ary)).to eq([
+                                                         [:IDENTIFIER, 'a', 1, 1],
+                                                         [:LBRACE, '{', 1, 2],
+                                                         [:RBRACE, '}', 1, 5],
+                                                         [:IDENTIFIER, 'a', 1, 6]
+                                                       ])
   end
 
-  it "lexes in :exclusive state" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'lexes in :exclusive state' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(:WORD)
 
       states(htmlcomment: :exclusive)
 
       rule(:WORD, /\w+/)
 
-      rule(:htmlcomment, /<!--/) do |lexer, token|
+      rule(:htmlcomment, /<!--/) do |lexer, _token|
         lexer.push_state(:htmlcomment)
       end
 
-      rule(:htmlcomment_end, /-->/) do |lexer, token|
+      rule(:htmlcomment_end, /-->/) do |lexer, _token|
         lexer.pop_state
       end
 
@@ -72,14 +72,14 @@ RSpec.describe WLex::Lexer, "#states" do
       ignore " \t"
     end)
     my_lexer = MyLexer.new
-    expect(my_lexer.lex("hello <!-- comment --> world").map(&:to_ary)).to eq([
-      [:WORD, "hello", 1, 1],
-      [:WORD, "world", 1, 24]
-    ])
+    expect(my_lexer.lex('hello <!-- comment --> world').map(&:to_ary)).to eq([
+                                                                               [:WORD, 'hello', 1, 1],
+                                                                               [:WORD, 'world', 1, 24]
+                                                                             ])
   end
 
-  it "warns about lack of error condition in :exclusive state" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'warns about lack of error condition in :exclusive state' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(:WORD)
 
       states(htmlcomment: :exclusive)
@@ -88,16 +88,16 @@ RSpec.describe WLex::Lexer, "#states" do
 
       rule(:htmlcomment_WORD, /\w+/)
 
-      ignore " "
+      ignore ' '
     end)
-    expect {
+    expect do
       MyLexer.new
-    }.to output(/No error rule is defined for exclusive state 'htmlcomment'/)
-     .to_stderr_from_any_process
+    end.to output(/No error rule is defined for exclusive state 'htmlcomment'/)
+      .to_stderr_from_any_process
   end
 
-  it "warns about lack of ignore condition in :inclusive state" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'warns about lack of ignore condition in :inclusive state' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(:WORD)
 
       states(htmlcomment: :exclusive)
@@ -108,25 +108,25 @@ RSpec.describe WLex::Lexer, "#states" do
 
       error(:htmlcomment)
     end)
-    expect {
+    expect do
       MyLexer.new
-    }.to output(/No ignore rule is defined for exclusive state 'htmlcomment'/)
-     .to_stderr_from_any_process
+    end.to output(/No ignore rule is defined for exclusive state 'htmlcomment'/)
+      .to_stderr_from_any_process
   end
 
-  it "lexes in :inclusive state" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'lexes in :inclusive state' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(:WORD)
 
       states(htmlcomment: :inclusive)
 
       rule(:WORD, /\w+/)
 
-      rule(:htmlcomment, /<!--/) do |lexer, token|
+      rule(:htmlcomment, /<!--/) do |lexer, _token|
         lexer.push_state(:htmlcomment)
       end
 
-      rule(:htmlcomment_end, /-->/) do |lexer, token|
+      rule(:htmlcomment_end, /-->/) do |lexer, _token|
         lexer.pop_state
       end
 
@@ -138,26 +138,26 @@ RSpec.describe WLex::Lexer, "#states" do
       ignore " \t"
     end)
     my_lexer = MyLexer.new
-    expect(my_lexer.lex("hello <!-- comment --> world").map(&:to_ary)).to eq([
-      [:WORD, "hello", 1, 1],
-      [:WORD, "comment", 1, 12],
-      [:WORD, "world", 1, 24]
-    ])
+    expect(my_lexer.lex('hello <!-- comment --> world').map(&:to_ary)).to eq([
+                                                                               [:WORD, 'hello', 1, 1],
+                                                                               [:WORD, 'comment', 1, 12],
+                                                                               [:WORD, 'world', 1, 24]
+                                                                             ])
   end
 
-  it "includes error condition in :inclusive state" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'includes error condition in :inclusive state' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(:WORD)
 
       states(htmlcomment: :inclusive)
 
       rule(:WORD, /\w+/)
 
-      rule(:htmlcomment, /<!--/) do |lexer, token|
+      rule(:htmlcomment, /<!--/) do |lexer, _token|
         lexer.push_state(:htmlcomment)
       end
 
-      rule(:htmlcomment_end, /-->/) do |lexer, token|
+      rule(:htmlcomment_end, /-->/) do |lexer, _token|
         lexer.pop_state
       end
 
@@ -167,15 +167,15 @@ RSpec.describe WLex::Lexer, "#states" do
       ignore " \t"
     end)
     my_lexer = MyLexer.new
-    expect(my_lexer.lex("hello <!-- comment --> world").map(&:to_ary)).to eq([
-      [:WORD, "hello", 1, 1],
-      [:WORD, "comment", 1, 12],
-      [:WORD, "world", 1, 24]
-    ])
+    expect(my_lexer.lex('hello <!-- comment --> world').map(&:to_ary)).to eq([
+                                                                               [:WORD, 'hello', 1, 1],
+                                                                               [:WORD, 'comment', 1, 12],
+                                                                               [:WORD, 'world', 1, 24]
+                                                                             ])
   end
 
-  it "complains if there are no rules for state" do
-    stub_const("MyLexer", Class.new(described_class) do
+  it 'complains if there are no rules for state' do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(:WORD)
 
       states(htmlcomment: :inclusive)
@@ -187,9 +187,9 @@ RSpec.describe WLex::Lexer, "#states" do
 
       ignore " \t"
     end)
-    expect {
+    expect do
       MyLexer.new
-    }.to raise_error(WLex::Linter::Failure,
-                     /No rules defined for state 'htmlcomment'/)
+    end.to raise_error(WLex::Linter::Failure,
+                       /No rules defined for state 'htmlcomment'/)
   end
 end

@@ -41,21 +41,13 @@ module WLex
     #
     # @api private
     def validate_tokens(lexer)
-      if lexer.lex_tokens.empty?
-        complain("No token list defined")
-      end
-      if !lexer.lex_tokens.respond_to?(:to_ary)
-        complain("Tokens must be a list or enumerable")
-      end
+      complain('No token list defined') if lexer.lex_tokens.empty?
+      complain('Tokens must be a list or enumerable') unless lexer.lex_tokens.respond_to?(:to_ary)
 
       terminals = []
       lexer.lex_tokens.each do |token|
-        if !identifier?(token)
-          complain("Bad token name `#{token}`")
-        end
-        if terminals.include?(token)
-          complain("Token `#{token}` already defined")
-        end
+        complain("Bad token name `#{token}`") unless identifier?(token)
+        complain("Token `#{token}` already defined") if terminals.include?(token)
         terminals << token
       end
     end
@@ -64,25 +56,23 @@ module WLex
     #
     # @api private
     def validate_states(lexer)
-      if !lexer.state_info.respond_to?(:each_pair)
-        complain("States must be defined as a hash")
-      end
+      complain('States must be defined as a hash') unless lexer.state_info.respond_to?(:each_pair)
 
       lexer.state_info.each do |state_name, state_type|
-        if ![:inclusive, :exclusive].include?(state_type)
-          complain("State type for state #{state_name}" \
-                   " must be :inclusive or :exclusive")
+        unless %i[inclusive exclusive].include?(state_type)
+          complain("State type for state #{state_name} " \
+                   'must be :inclusive or :exclusive')
         end
 
-        if state_type == :exclusive
-          if !lexer.state_error.key?(state_name)
-            lexer.logger.warn("No error rule is defined " \
-                              "for exclusive state '#{state_name}'")
-          end
-          if !lexer.state_ignore.key?(state_name)
-            lexer.logger.warn("No ignore rule is defined " \
-                              "for exclusive state '#{state_name}'")
-          end
+        next unless state_type == :exclusive
+
+        unless lexer.state_error.key?(state_name)
+          lexer.logger.warn('No error rule is defined ' \
+                            "for exclusive state '#{state_name}'")
+        end
+        unless lexer.state_ignore.key?(state_name)
+          lexer.logger.warn('No ignore rule is defined ' \
+                            "for exclusive state '#{state_name}'")
         end
       end
     end
@@ -91,14 +81,10 @@ module WLex
     #
     # @api private
     def validate_rules(lexer)
-      if lexer.state_re.empty?
-        complain("No rules of the form rule(name, pattern) are defined")
-      end
+      complain('No rules of the form rule(name, pattern) are defined') if lexer.state_re.empty?
 
-      lexer.state_info.each do |state_name, state_type|
-        if !lexer.state_re.key?(state_name.to_sym)
-          complain("No rules defined for state '#{state_name}'")
-        end
+      lexer.state_info.each_key do |state_name|
+        complain("No rules defined for state '#{state_name}'") unless lexer.state_re.key?(state_name.to_sym)
       end
     end
 
@@ -110,5 +96,5 @@ module WLex
     def complain(*args)
       raise Failure, *args
     end
-  end # Linter
-end # WLex
+  end
+end

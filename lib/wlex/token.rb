@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "forwardable"
+require 'forwardable'
 
-require_relative "source_line"
+require_relative 'source_line'
 
 module WLex
   # Used to represent the tokens produced
@@ -44,6 +44,6 @@ module WLex
     def to_s
       "WLex::Token(#{to_ary.join(',')})"
     end
-    alias_method :inspect, :to_s
-  end # Token
-end # WLex
+    alias inspect to_s
+  end
+end

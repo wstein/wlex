@@ -26,12 +26,11 @@ module WLex
     end
 
     def ==(other)
-      @name == other.name &&
-      @lexemes == other.lexemes
+      @name == other.name && @lexemes == other.lexemes
     end
 
     def clone
       self.class.new(@name, @lexemes.map(&:clone))
     end
-  end # State
-end # WLex
+  end
+end

@@ -9,5 +9,5 @@ module WLex
       @line   = line
       @column = column
     end
-  end # SourceLine
-end # WLex
+  end
+end

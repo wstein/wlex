@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
-RSpec.describe WLex::Lexer, "position" do
-  it "calculates line number and position info from input" do
+RSpec.describe WLex::Lexer, 'position' do
+  it 'calculates line number and position info from input' do
     code = unindent(<<-EOS)
       x = 1
       y = 2
       s = x + y
     EOS
 
-    stub_const("MyLexer", Class.new(described_class) do
+    stub_const('MyLexer', Class.new(described_class) do
       tokens(
         :NUMBER,
         :PLUS,
@@ -20,7 +20,7 @@ RSpec.describe WLex::Lexer, "position" do
       rule(:EQUALS, /=/)
       rule(:IDENTIFIER, /[_$a-zA-Z][_$0-9a-zA-Z]*/)
 
-      rule(:NUMBER, /[0-9]+/) do |lexer, token|
+      rule(:NUMBER, /[0-9]+/) do |_lexer, token|
         token.value = token.value.to_i
         token
       end
@@ -34,26 +34,26 @@ RSpec.describe WLex::Lexer, "position" do
 
     my_lexer = MyLexer.new
     expect(my_lexer.lex(code).map(&:to_ary)).to eq([
-      [:IDENTIFIER, "x", 1, 1],
-      [:EQUALS, "=", 1, 3],
-      [:NUMBER, 1, 1, 5],
-      [:IDENTIFIER, "y", 2, 1],
-      [:EQUALS, "=", 2, 3],
-      [:NUMBER, 2, 2, 5],
-      [:IDENTIFIER, "s", 3, 1],
-      [:EQUALS, "=", 3, 3],
-      [:IDENTIFIER, "x", 3, 5],
-      [:PLUS, "+", 3, 7],
-      [:IDENTIFIER, "y", 3, 9]
-    ])
+                                                     [:IDENTIFIER, 'x', 1, 1],
+                                                     [:EQUALS, '=', 1, 3],
+                                                     [:NUMBER, 1, 1, 5],
+                                                     [:IDENTIFIER, 'y', 2, 1],
+                                                     [:EQUALS, '=', 2, 3],
+                                                     [:NUMBER, 2, 2, 5],
+                                                     [:IDENTIFIER, 's', 3, 1],
+                                                     [:EQUALS, '=', 3, 3],
+                                                     [:IDENTIFIER, 'x', 3, 5],
+                                                     [:PLUS, '+', 3, 7],
+                                                     [:IDENTIFIER, 'y', 3, 9]
+                                                   ])
   end
 
-  it "correctly tracks multiline content" do
+  it 'correctly tracks multiline content' do
     code = unindent(<<-EOS)
       This is
          <b>webpage!</b>
     EOS
-    stub_const("MyLexer", Class.new(WLex::Lexer) do
+    stub_const('MyLexer', Class.new(WLex::Lexer) do
       tokens(
         :WORD,
         :LANGLE,
@@ -64,13 +64,13 @@ RSpec.describe WLex::Lexer, "position" do
       rule(:WORD, /[^ <>\n]+/)
       rule(:LANGLE, /</)
       rule(:RANGLE, />/)
-      rule(:LANGLESLASH, /<\//)
+      rule(:LANGLESLASH, %r{</})
 
       rule(:newline, /\n/) do |lexer, token|
         lexer.advance_line(token.value.size)
       end
 
-      ignore " "
+      ignore ' '
 
       error do |lexer, token|
       end
@@ -78,15 +78,15 @@ RSpec.describe WLex::Lexer, "position" do
 
     my_lexer = MyLexer.new
     expect(my_lexer.lex(code).map(&:to_ary)).to eq([
-      [:WORD, "This", 1, 1],
-      [:WORD, "is", 1, 6],
-      [:LANGLE, "<", 2, 4],
-      [:WORD, "b", 2, 5],
-      [:RANGLE, ">", 2, 6],
-      [:WORD, "webpage!", 2, 7],
-      [:LANGLESLASH, "</", 2, 15],
-      [:WORD, "b", 2, 17],
-      [:RANGLE, ">", 2, 18]
-    ])
+                                                     [:WORD, 'This', 1, 1],
+                                                     [:WORD, 'is', 1, 6],
+                                                     [:LANGLE, '<', 2, 4],
+                                                     [:WORD, 'b', 2, 5],
+                                                     [:RANGLE, '>', 2, 6],
+                                                     [:WORD, 'webpage!', 2, 7],
+                                                     [:LANGLESLASH, '</', 2, 15],
+                                                     [:WORD, 'b', 2, 17],
+                                                     [:RANGLE, '>', 2, 18]
+                                                   ])
   end
 end

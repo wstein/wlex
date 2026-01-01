@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require "forwardable"
-require "strscan"
+require 'forwardable'
+require 'strscan'
 
-require_relative "lexer/dsl"
-require_relative "linter"
-require_relative "logger"
+require_relative 'lexer/dsl'
+require_relative 'linter'
+require_relative 'logger'
 
 module WLex
   # An abstract lexer that doesn't provide any lexing rules.
@@ -50,7 +50,7 @@ module WLex
     #   the tokens found
     #
     # @api public
-    def lex(input)
+    def lex(input, &block)
       @input = input
 
       return enum_for(:lex, input) unless block_given?
@@ -62,9 +62,7 @@ module WLex
         logger.info "lex: error    = #{@dsl.state_error}"
       end
 
-      stream_tokens(input) do |token|
-        yield token
-      end
+      stream_tokens(input, &block)
     end
 
     # Advances through input and streams tokens
@@ -76,7 +74,7 @@ module WLex
     # @api public
     def stream_tokens(input, &block)
       scanner = StringScanner.new(input)
-      while !scanner.eos?
+      until scanner.eos?
         current_char = scanner.peek(1)
         if @dsl.state_ignore[current_state].include?(current_char)
           scanner.pos += current_char.size
@@ -84,16 +82,16 @@ module WLex
           next
         end
 
-        if debug
-          logger.info "lex: [#{current_state}]: lexemes = #{@dsl.state_lexemes[current_state].map(&:name)}"
-        end
+        logger.info "lex: [#{current_state}]: lexemes = #{@dsl.state_lexemes[current_state].map(&:name)}" if debug
         # Look for regex match
         longest_token = nil
         @dsl.state_lexemes[current_state].each do |lexeme|
           match = lexeme.match(scanner)
           next if match.nil?
+
           longest_token = match if longest_token.nil?
           next if longest_token.value.length >= match.value.length
+
           longest_token = match
         end
 
@@ -105,9 +103,7 @@ module WLex
             if new_token.nil? || !new_token.is_a?(Token)
               chars_to_skip = longest_token_value_length
               scanner.pos += chars_to_skip
-              unless longest_token.name == :newline
-                @char_pos_in_line += chars_to_skip
-              end
+              @char_pos_in_line += chars_to_skip unless longest_token.name == :newline
               next
             end
           end
@@ -128,16 +124,13 @@ module WLex
             new_token = @dsl.state_error[current_state].call(self, token)
             advance_column(current_char.length)
             scanner.pos += current_char.length
-            if new_token.is_a?(Token) || !new_token.nil?
-              longest_token = new_token
-            else
-              next
-            end
+            next unless new_token.is_a?(Token) || !new_token.nil?
+
+            longest_token = new_token
+
           end
 
-          if longest_token.nil?
-            complain("Illegal character `#{current_char}`")
-          end
+          complain("Illegal character `#{current_char}`") if longest_token.nil?
         end
 
         logger.info "lex: #{longest_token}" if debug
@@ -152,9 +145,7 @@ module WLex
     #
     # @api public
     def begin(state)
-      unless @dsl.state_info.key?(state)
-        complain("Undefined state: #{state}")
-      end
+      complain("Undefined state: #{state}") unless @dsl.state_info.key?(state)
       @current_state = state
     end
 
@@ -211,5 +202,5 @@ module WLex
     def complain(*args)
       raise LexerError, *args
     end
-  end # Lexer
-end # WLex
+  end
+end

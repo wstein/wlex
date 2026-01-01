@@ -1,5 +1,5 @@
-# coding: utf-8
+# frozen_string_literal: true
 
 module WLex
-  VERSION = "0.3.0"
-end # WLex
+  VERSION = '0.3.0'
+end

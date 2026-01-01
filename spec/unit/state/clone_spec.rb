@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-RSpec.describe WLex::State, "#clone" do
-  it "clones state instance" do
-    lexeme = instance_double("Lexeme")
+RSpec.describe WLex::State, '#clone' do
+  it 'clones state instance' do
+    lexeme = instance_double('Lexeme')
     lexemes = [lexeme, lexeme]
     state = described_class.new(:initial, lexemes)
     new_state = state.clone
