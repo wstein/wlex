@@ -1,6 +1,9 @@
 {
   "github.copilot.nextEditSuggestions.enabled": true,
   "github.copilot.chat.commitMessageGeneration.instructions": [
-    { "file": ".github/commit-instructions.yaml" },
-  ]
+    {
+      "file": ".github/commit-instructions.md"
+    },
+  ],
+  "github.copilot.renameSuggestions.triggerAutomatically": true,
 }
