@@ -5,9 +5,9 @@ if ENV['COVERAGE'] == 'true'
   require 'coveralls'
 
   SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter.new([
-    SimpleCov::Formatter::HTMLFormatter,
-    Coveralls::SimpleCov::Formatter
-  ])
+                                                                   SimpleCov::Formatter::HTMLFormatter,
+                                                                   Coveralls::SimpleCov::Formatter
+                                                                 ])
 
   # Separate coverage output for cucumber runs so we can collate later
   SimpleCov.coverage_dir 'coverage/cucumber'

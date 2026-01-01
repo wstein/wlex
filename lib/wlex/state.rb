@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module WLex
+  # Represents a lexer state containing a set of lexemes.
   class State
     include Enumerable
 

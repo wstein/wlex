@@ -55,6 +55,7 @@ module WLex
     # Validate provided state names
     #
     # @api private
+    # rubocop:disable Metrics/MethodLength
     def validate_states(lexer)
       complain('States must be defined as a hash') unless lexer.state_info.respond_to?(:each_pair)
 
@@ -76,6 +77,7 @@ module WLex
         end
       end
     end
+    # rubocop:enable Metrics/MethodLength
 
     # Validate rules
     #

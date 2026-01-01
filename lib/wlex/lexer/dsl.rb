@@ -43,6 +43,10 @@ module WLex
             super
           end
         end
+
+        def respond_to_missing?(name, include_private = false)
+          dsl.respond_to?(name) || super
+        end
       end
     end
   end

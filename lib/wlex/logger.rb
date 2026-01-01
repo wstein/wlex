@@ -3,6 +3,7 @@
 require 'logger'
 
 module WLex
+  # Simple wrapper around Ruby's Logger that delegates to an underlying logger.
   class Logger
     def initialize(_logger = nil)
       @logger = ::Logger.new($stderr)

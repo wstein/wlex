@@ -36,4 +36,19 @@ RSpec.describe WLex::Lexer, '#error' do
       my_lexer.lex('a(b)a').to_a
     end.to raise_error(WLex::LexerError, /Illegal character `\(`/)
   end
+
+  it 'skips characters when the error handler returns nil' do
+    stub_const('NilErrorLexer', Class.new(described_class) do
+      tokens(:NUMBER)
+
+      rule(:NUMBER, /[0-9]+/)
+
+      error do |_lexer, _token|
+        nil
+      end
+    end)
+
+    lexer = NilErrorLexer.new
+    expect(lexer.lex('a1').map(&:to_ary)).to eq([[:NUMBER, '1', 1, 2]])
+  end
 end

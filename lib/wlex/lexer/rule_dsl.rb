@@ -54,11 +54,12 @@ module WLex
       #   the regex pattern
       #
       # @api public
+      # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
       def rule(name, pattern, &action)
         state_names, token_name = *extract_state_token(name)
         if token_name =~ /^[[:upper:]]*$/ && !@lex_tokens.include?(token_name)
-          complain("Rule '#{name}' defined for" \
-                   " an unspecified token #{token_name}")
+          complain("Rule '#{name}' defined for " \
+                   "an unspecified token #{token_name}")
         end
         state_names.each do |state_name|
           state = @state_lexemes[state_name]
@@ -70,6 +71,7 @@ module WLex
           @state_re[state_name][token_name] = pattern
         end
       end
+      # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
       # Define ignore condition for a state
       #
@@ -80,6 +82,7 @@ module WLex
       #   the characters to ignore
       #
       # @api public
+      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
       def ignore(states, value = (not_set = true))
         if not_set
           value = states
@@ -97,6 +100,7 @@ module WLex
           @state_ignore[state_name] = @state_ignore[:initial] unless @state_ignore.key?(state_name)
         end
       end
+      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
 
       # Define error condition for a state
       #
@@ -136,6 +140,7 @@ module WLex
       #   returns tuples [states, token]
       #
       # @api private
+      # rubocop:disable Metrics/MethodLength
       def extract_state_token(name)
         parts = name.to_s.split('_')
         state_i = 0
@@ -150,9 +155,10 @@ module WLex
                  else
                    [:initial]
                  end
-        token_name = parts[state_i..].join('_').to_sym
+        token_name = parts[state_i..-1].join('_').to_sym
         [states, token_name]
       end
+      # rubocop:enable Metrics/MethodLength
 
       # @api private
       def complain(*args)
