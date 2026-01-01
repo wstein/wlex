@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::Lexer, ".keywords" do
+RSpec.describe WLex::Lexer, ".keywords" do
   it "allows to easily create keyword tokens" do
     stub_const("MyLexer", Class.new(described_class) do
       def self.keywords

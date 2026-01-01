@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Lex
+module WLex
   # Lexer tokens' source line
   class SourceLine
     attr_accessor :line, :column
@@ -10,4 +10,4 @@ module Lex
       @column = column
     end
   end # SourceLine
-end # Lex
+end # WLex

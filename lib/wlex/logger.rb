@@ -2,7 +2,7 @@
 
 require "logger"
 
-module Lex
+module WLex
   class Logger
     def initialize(logger = nil)
       @logger = ::Logger.new(STDERR)
@@ -20,4 +20,4 @@ module Lex
       @logger.warn(message)
     end
   end # Logger
-end # Lex
+end # WLex

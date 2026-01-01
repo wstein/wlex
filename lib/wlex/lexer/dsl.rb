@@ -2,7 +2,7 @@
 
 require_relative "rule_dsl"
 
-module Lex
+module WLex
   class Lexer
     # Lexer DSL
     module DSL
@@ -46,4 +46,4 @@ module Lex
       end # ClassMethods
     end # DSL
   end # Lexer
-end # Lex
+end # WLex

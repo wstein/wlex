@@ -1,5 +1,5 @@
 # coding: utf-8
 
-module Lex
+module WLex
   VERSION = "0.1.0"
-end # Lex
+end # WLex

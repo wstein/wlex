@@ -4,7 +4,7 @@ require "forwardable"
 
 require_relative "source_line"
 
-module Lex
+module WLex
   # Used to represent the tokens produced
   class Token
     extend Forwardable
@@ -42,8 +42,8 @@ module Lex
     #
     # @api public
     def to_s
-      "Lex::Token(#{to_ary.join(',')})"
+      "WLex::Token(#{to_ary.join(',')})"
     end
     alias_method :inspect, :to_s
   end # Token
-end # Lex
+end # WLex

@@ -2,7 +2,7 @@
 
 require_relative "token"
 
-module Lex
+module WLex
   # Represents token definition
   class Lexeme
     attr_reader :name, :pattern, :action
@@ -26,4 +26,4 @@ module Lex
       @name == other.name
     end
   end # Lexeme
-end # Lex
+end # WLex

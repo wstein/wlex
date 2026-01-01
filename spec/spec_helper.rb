@@ -15,7 +15,7 @@ if ENV["COVERAGE"] == "true"
   end
 end
 
-require "lex"
+require "wlex"
 
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|

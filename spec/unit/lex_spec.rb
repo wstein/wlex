@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::Lexer, "#lex" do
+RSpec.describe WLex::Lexer, "#lex" do
   it "tokenizes simple input" do
     stub_const("MyLexer", Class.new(described_class) do
       tokens(

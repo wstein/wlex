@@ -13,7 +13,7 @@
 [gemnasium]: https://gemnasium.com/wstein/wlex
 [coveralls]: https://coveralls.io/r/wstein/wlex
 
-> Lex is an implementation of complier construction tool lex in Ruby. The goal is to stay close to the way the original tool works and combine it with the expressiveness of Ruby.
+> WLex is an implementation of complier construction tool lex in Ruby. The goal is to stay close to the way the original tool works and combine it with the expressiveness of Ruby.
 >
 > Originally implemented by Piotr Murach (piotrmurach.com) in 2015; see https://github.com/piotrmurach/lex for the original project.
 
@@ -81,7 +81,7 @@ the output will contain the following tokens:
 [:ID, 't', 1, 19], [:RPAREN, ')', 1, 20]
 ```
 
-The **Lex** rules specified in the lexer will determine how the chunking of the input is performed. The following example demonstrates a high level overview of how this is done.
+The **WLex** rules specified in the lexer will determine how the chunking of the input is performed. The following example demonstrates a high level overview of how this is done.
 
 ### 1.1 Example
 
@@ -330,7 +330,7 @@ states(
 )
 ```
 
-The above definition declares two states `:foo` and `:bar`. State may be of two types `:exclusive` and `:inclusive`. In an `:exclusive` state lexer contains no rules, which means that **Lex** will only return tokens and apply rules defined specifically for that state. On the other hand, an `:inclusive` state adds additional tokens and rules to the default set of rules. Thus, `lex` method will return both the tokens defined by default in addition to those defined specificially for the `:inclusive` state.
+The above definition declares two states `:foo` and `:bar`. State may be of two types `:exclusive` and `:inclusive`. In an `:exclusive` state lexer contains no rules, which means that **WLex** will only return tokens and apply rules defined specifically for that state. On the other hand, an `:inclusive` state adds additional tokens and rules to the default set of rules. Thus, `lex` method will return both the tokens defined by default in addition to those defined specificially for the `:inclusive` state.
 
 Once state has been declared, tokens and rules are declared by including the state name in token or rule definition. For example:
 
@@ -432,7 +432,7 @@ MyLexer.new(debug: true)
 
 ## Code of Conduct
 
-Everyone interacting in the Lex project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/wstein/wlex/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in the WLex project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/wstein/wlex/blob/master/CODE_OF_CONDUCT.md).
 
 ## Copyright
 

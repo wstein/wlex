@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::Lexer, "position" do
+RSpec.describe WLex::Lexer, "position" do
   it "calculates line number and position info from input" do
     code = unindent(<<-EOS)
       x = 1
@@ -53,7 +53,7 @@ RSpec.describe Lex::Lexer, "position" do
       This is
          <b>webpage!</b>
     EOS
-    stub_const("MyLexer", Class.new(Lex::Lexer) do
+    stub_const("MyLexer", Class.new(WLex::Lexer) do
       tokens(
         :WORD,
         :LANGLE,

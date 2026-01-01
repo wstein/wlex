@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::State, "#clone" do
+RSpec.describe WLex::State, "#clone" do
   it "clones state instance" do
     lexeme = instance_double("Lexeme")
     lexemes = [lexeme, lexeme]

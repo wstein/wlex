@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "../lex"
+require_relative "../wlex"
 
 # Lexer implementations
 #

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Lex
+module WLex
   # A class responsible for checking lexer definitions
   #
   # @api public
@@ -12,9 +12,9 @@ module Lex
 
     # Run linting of lexer
     #
-    # @param [Lex::Lexer]
+    # @param [WLex::Lexer]
     #
-    # @raise [Lex::Linter::Failure]
+    # @raise [WLex::Linter::Failure]
     #
     # @api public
     def lint(lexer)
@@ -104,11 +104,11 @@ module Lex
 
     # Raise a failure if validation of a lexer fails
     #
-    # @raise [Lex::Linter::Failure]
+    # @raise [WLex::Linter::Failure]
     #
     # @api private
     def complain(*args)
       raise Failure, *args
     end
   end # Linter
-end # Lex
+end # WLex

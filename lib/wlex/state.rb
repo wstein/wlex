@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Lex
+module WLex
   class State
     include Enumerable
 
@@ -34,4 +34,4 @@ module Lex
       self.class.new(@name, @lexemes.map(&:clone))
     end
   end # State
-end # Lex
+end # WLex

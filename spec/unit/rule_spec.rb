@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::Lexer, "#rule" do
+RSpec.describe WLex::Lexer, "#rule" do
   it "raises error with no rules" do
     expect {
       stub_const("MyLexer", Class.new(described_class) do
         tokens(:ID)
       end)
       MyLexer.new
-    }.to raise_error(Lex::Linter::Failure, /No rules of the form/)
+    }.to raise_error(WLex::Linter::Failure, /No rules of the form/)
   end
 
   it "skips rule that has action but doesn't return token" do
@@ -45,7 +45,7 @@ RSpec.describe Lex::Lexer, "#rule" do
 
         rule(:WORD, /\w+/)
       end
-    }.to raise_error(Lex::LexerError, /Rule 'WORD' redefined./)
+    }.to raise_error(WLex::LexerError, /Rule 'WORD' redefined./)
   end
 
   it "throws error if using token in rule without prior specifying" do
@@ -55,7 +55,7 @@ RSpec.describe Lex::Lexer, "#rule" do
 
         rule(:UNKNOWN, /a/)
       end
-    }.to raise_error(Lex::LexerError,
+    }.to raise_error(WLex::LexerError,
                      /Rule 'UNKNOWN' defined for an unspecified token UNKNOWN/)
   end
 end

@@ -1,12 +1,8 @@
 # frozen_string_literal: true
 
-require_relative "lex/lexer"
-require_relative "lex/version"
+# WLex builds on the original 2015 Lex implementation by Piotr Murach (piotrmurach.com/lex).
 
-module Lex
-  # A base class for all Lexer errors
-  class Error < StandardError; end
+# Backward compatibility shim; prefer `require "wlex"`.
+require_relative "wlex"
 
-  # Raised when lexing fails
-  class LexerError < Error; end
-end # Lex
+Lex = WLex unless defined?(Lex)

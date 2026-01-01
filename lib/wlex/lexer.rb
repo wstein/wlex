@@ -7,7 +7,7 @@ require_relative "lexer/dsl"
 require_relative "linter"
 require_relative "logger"
 
-module Lex
+module WLex
   # An abstract lexer that doesn't provide any lexing rules.
   #
   # @api public
@@ -33,8 +33,8 @@ module Lex
     def initialize(options = {}, &block)
       rewind
 
-      @logger           = Lex::Logger.new
-      @linter           = Lex::Linter.new
+      @logger           = WLex::Logger.new
+      @linter           = WLex::Linter.new
       @debug            = options[:debug]
       @dsl              = self.class.dsl
 
@@ -71,7 +71,7 @@ module Lex
     #
     # @param [String] input
     #
-    # @yield [Lex::Token]
+    # @yield [WLex::Token]
     #
     # @api public
     def stream_tokens(input, &block)
@@ -212,4 +212,4 @@ module Lex
       raise LexerError, *args
     end
   end # Lexer
-end # Lex
+end # WLex

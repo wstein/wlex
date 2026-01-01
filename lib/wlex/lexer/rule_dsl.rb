@@ -4,7 +4,7 @@ require_relative "../lexeme"
 require_relative "../logger"
 require_relative "../state"
 
-module Lex
+module WLex
   class Lexer
     # Rules DSL used internally by {Lexer}
     #
@@ -28,7 +28,7 @@ module Lex
         @state_names   = {} # Symbol names for each state
         @state_lexemes = Hash.new { |hash, name| hash[name] = State.new(name) }
         @lex_tokens    = []  # List of valid tokens
-        @logger        = Lex::Logger.new
+        @logger        = WLex::Logger.new
       end
 
       # Add tokens to lexer
@@ -168,4 +168,4 @@ module Lex
       end
     end # RuleDSL
   end # Lexer
-end # Lex
+end # WLex

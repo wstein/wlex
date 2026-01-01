@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::Lexer, "#states" do
+RSpec.describe WLex::Lexer, "#states" do
   it "checks states" do
     expect {
       stub_const("MyLexer", Class.new(described_class) do
@@ -9,7 +9,7 @@ RSpec.describe Lex::Lexer, "#states" do
         states(foo: :unknown)
       end)
       MyLexer.new
-    }.to raise_error(Lex::Linter::Failure,
+    }.to raise_error(WLex::Linter::Failure,
                      /State type for state foo must be/)
   end
 
@@ -189,7 +189,7 @@ RSpec.describe Lex::Lexer, "#states" do
     end)
     expect {
       MyLexer.new
-    }.to raise_error(Lex::Linter::Failure,
+    }.to raise_error(WLex::Linter::Failure,
                      /No rules defined for state 'htmlcomment'/)
   end
 end

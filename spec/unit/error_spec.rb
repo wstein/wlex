@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Lex::Lexer, "#error" do
+RSpec.describe WLex::Lexer, "#error" do
   it "registers error handler" do
     stub_const("MyLexer", Class.new(described_class) do
       tokens(:IDENTIFIER)
@@ -34,6 +34,6 @@ RSpec.describe Lex::Lexer, "#error" do
     my_lexer = MyLexer.new
     expect {
       my_lexer.lex("a(b)a").to_a
-    }.to raise_error(Lex::LexerError, /Illegal character `\(`/)
+    }.to raise_error(WLex::LexerError, /Illegal character `\(`/)
   end
 end
