@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "GitHub.vscode-github-actions",
+        "luniclynx.lex",
+        "redhat.vscode-yaml",
+        "rubocop.rubocop",
+        "shopify.ruby-lsp",
+    ]
+}
